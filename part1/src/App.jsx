@@ -1,28 +1,7 @@
-const Hello = (props) => {
-
-  console.log(props)
+const App = (props) => {
+  const {counter} = props
   return (
-    <div>
-      <p>
-
-        Hello {props.name}, you are {props.age} years old
-      </p>
-    </div>
-  )
-}
-
-const App = () => {
-
-  const name = 'Peter'
-  const age = 10
-
-  return (
-    <div>
-      <h1>Greetings</h1>
-
-      <Hello name='Maya' age={26 + 10} city='Parana'/>
-      <Hello name={name} age={age} />
-    </div>
+    <div>{counter}</div>
   )
 }
 
