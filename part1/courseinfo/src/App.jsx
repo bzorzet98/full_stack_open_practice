@@ -1,62 +1,57 @@
-const Header = (props) => {
-  console.log(props)
+const Header = ({course}) => {
+  console.log(course)
   return (
     <>
-      <h1>{props.header}</h1>
+      <h1>{course.name}</h1>
     </>
   )
 }
 
-const Part = (props) => {
-  console.log(props)
+const Part = (part) => {
+  console.log(part)
   return (
     <>
-      <p>{props.name} | Number of exercises: {props.exercises}</p>
+      <p>{part.name} | Number of exercises: {part.exercises}</p>
     </>
   )
 }
-const Content = (props) => {
-  console.log(props)
+const Content = ({course}) => {
+  console.log(course)
+  const course_parts = course.parts.map((part, index) => <Part key={index} name={part.name} exercises={part.exercises}/>)
   return (
     <>
-      <Part name={props.array_parts[0].name} exercises={props.array_parts[0].exercises}/>
-      <Part name={props.array_parts[1].name} exercises={props.array_parts[1].exercises}/>
-      <Part name={props.array_parts[2].name} exercises={props.array_parts[2].exercises}/>
+    {course_parts}
     </>
   )
 }
 
-const Total = (props) => {
-  console.log(props)
+const Total = ({course}) => {
+  console.log(course)
   
+  const sumExercises = (sum, n) => sum + n.exercises
+  const total = course.parts.reduce(sumExercises, 0)
   return (
     <>
-      <p>Total number of exercises: {props.total}</p>
+      <p>Total number of exercises: {total}</p>
     </>
   )
 }
 
 const App = () => {
-  const course = 'Half Stack application development'
-  const parts = [
-    {name: 'Fundamentals of React' , exercises: 10},
-    {name: 'Using props to pass data' , exercises: 7},
-    {name: 'State of a component' , exercises: 14},
-  ]
-  const sumExercises = (sum, n) => sum + n.exercises
-  console.log(sumExercises(0, parts[0]))
-  const total = parts.reduce(sumExercises, 0)
-  /// parts.reduce(....) is a method call which means wal through every item in parts.
-  /// (sum,n) => is the callback functions the function which runs in each item 
-  /// (sum,n) => is the callback functions the function which runs in each item 
-  /// (sum,n) => is the callback functions the function which runs in each item 
+  const course = {
+    name:'Half Stack application development',
+    parts : [
+            {name: 'Fundamentals of React' , exercises: 10},
+            {name: 'Using props to pass data' , exercises: 7},
+            {name: 'State of a component' , exercises: 14},
+            ]
+          }
   return (
     <>
-      <Header header={course}/>
-      <Content array_parts={parts}/>
-      <Total total= {total} />
+      <Header course={course}/>
+      <Content course={course}/>
+      <Total course= {course} />
     </>
   )
 }
-
 export default App
