@@ -7,17 +7,28 @@ const Header = (props) => {
   )
 }
 
+const Part = (props) => {
+  console.log(props)
+  return (
+    <>
+      <p>{props.name} | Number of exercises: {props.exercises}</p>
+    </>
+  )
+}
 const Content = (props) => {
   console.log(props)
   return (
     <>
-      <p>{props.part} | Number of exercises: {props.exercises}</p>
+      <Part name={props.array_parts[0].name} exercises={props.array_parts[0].exercises}/>
+      <Part name={props.array_parts[1].name} exercises={props.array_parts[1].exercises}/>
+      <Part name={props.array_parts[2].name} exercises={props.array_parts[2].exercises}/>
     </>
   )
 }
 
 const Total = (props) => {
   console.log(props)
+  
   return (
     <>
       <p>Total number of exercises: {props.total}</p>
@@ -27,20 +38,22 @@ const Total = (props) => {
 
 const App = () => {
   const course = 'Half Stack application development'
-  const part1 = 'Fundamentals of React'
-  const exercises1 = 10
-  const part2 = 'Using props to pass data'
-  const exercises2 = 7
-  const part3 = 'State of a component'
-  const exercises3 = 14
-
+  const parts = [
+    {name: 'Fundamentals of React' , exercises: 10},
+    {name: 'Using props to pass data' , exercises: 7},
+    {name: 'State of a component' , exercises: 14},
+  ]
+  const sumExercises = (sum, n) => sum + n.exercises
+  const total = parts.reduce(sumExercises, 0)
+  /// parts.reduce(....) is a method call which means wal through every item in parts.
+  /// (sum,n) => is the callback functions the function which runs in each item 
+  /// (sum,n) => is the callback functions the function which runs in each item 
+  /// (sum,n) => is the callback functions the function which runs in each item 
   return (
     <>
       <Header header={course}/>
-      <Content part={part1} exercises={exercises1}/>
-      <Content part={part2} exercises={exercises2}/>
-      <Content part={part3} exercises={exercises3}/>
-      <Total total= {exercises1 + exercises2 + exercises3} />
+      <Content array_parts={parts}/>
+      <Total total= {total} />
     </>
   )
 }
