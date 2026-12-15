@@ -44,6 +44,7 @@ const App = () => {
     {name: 'State of a component' , exercises: 14},
   ]
   const sumExercises = (sum, n) => sum + n.exercises
+  console.log(sumExercises(0, parts[0]))
   const total = parts.reduce(sumExercises, 0)
   /// parts.reduce(....) is a method call which means wal through every item in parts.
   /// (sum,n) => is the callback functions the function which runs in each item 
