@@ -1,18 +1,27 @@
-const App = () => {
+const Hello = (props) => {
+
+  console.log(props)
   return (
     <div>
-      <h1>Greetings</h1>
+      <p>
 
-      <Hello name='George' />
-      <Hello name='Daisy' />
+        Hello {props.name}, you are {props.age} years old
+      </p>
     </div>
   )
 }
 
-const Hello = (props) => {
+const App = () => {
+
+  const name = 'Peter'
+  const age = 10
+
   return (
     <div>
-      <p>Hello {props.name}</p>
+      <h1>Greetings</h1>
+
+      <Hello name='Maya' age={26 + 10} city='Parana'/>
+      <Hello name={name} age={age} />
     </div>
   )
 }
