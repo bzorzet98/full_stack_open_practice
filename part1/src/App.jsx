@@ -5,16 +5,36 @@ const Display = ({ counter }) => <div>{counter}</div>
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
 
 const App = () => {
-  const [ counter, setCounter ] = useState(0)
-  const increaseByOne = () => setCounter(counter + 1)
-  const decreaseByOne = () => setCounter(counter - 1)
-  const setToZero = () => setCounter(0)
+  const [clicks, setClicks] = useState({
+    left: 0, right: 0
+  })
+
+  const handleLeftClick = () => {
+    const newClicks = { 
+      ...clicks,  //right: clicks.right ,
+      left: clicks.left + 1 
+      
+    }
+    setClicks(newClicks)
+  }
+  //const handleLeftClick = () => setClicks({ ...clicks, left: clicks.left + 1 })
+
+  //const handleRightClick = () => setClicks({ ...clicks, right: clicks.right + 1 })
+
+  const handleRightClick = () => {
+    const newClicks = { 
+      ...clicks, //left: clicks.left, 
+      right: clicks.right + 1 
+    }
+    setClicks(newClicks)
+  }
+
   return (
     <div>
-      <Display counter={counter}/>
-      <Button onClick={increaseByOne} text={'+1'}/>
-      <Button onClick={decreaseByOne} text={'-1'}/>
-      <Button onClick={setToZero} text={'0'}/>
+      {clicks.left}
+      <button onClick={handleLeftClick}>left</button>
+      <button onClick={handleRightClick}>right</button>
+      {clicks.right}
     </div>
   )
 }
