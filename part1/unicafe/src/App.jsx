@@ -14,6 +14,16 @@ const App = () => {
   const handleNeutralClicks = () => setNeutral(neutral + 1)
   const handleBadClicks = () => setBad(bad + 1)
 
+  const total = good + neutral + bad
+  const average = (num, denom) => {
+    if (denom == 0) {
+      return 'No feedback yet'
+    }
+    else {
+      return num/denom
+    }
+  }
+
   return (
     <div>
       <Header text={'Give Feedback'}/>
@@ -24,9 +34,9 @@ const App = () => {
       <Statistic text={'Good'} value={good}/>
       <Statistic text={'Neutral'} value={neutral}/>
       <Statistic text={'Bad'} value={bad}/>
-      <Statistic text={'Total feedback'} value={good+neutral+bad}/>
-      <Statistic text={'Average'} value={(good*1+neutral*0+bad*-1)/(good+neutral+bad)}/>
-      <Statistic text={'Good Feedback percentage'} value={(good)*100/(good+neutral+bad)}/>
+      <Statistic text={'Total feedback'} value={total}/>
+      <Statistic text={'Average'} value={average(good-bad , total)}/>
+      <Statistic text={'Good Feedback percentage'} value={(good)*100/(total)}/>
 
     </div>
   )
