@@ -4,9 +4,42 @@ const Header = (props) => <h1>{props.text}</h1>
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
 const StatisticDisplay = ({text, value}) => <p>{text}:{value}</p>
 
+const StatisticTable = ({good, neutral, bad, total, average, good_proportion}) => {
+  if (total == 0){
+    return (<><p>No data yet</p></>)
+  }
+  else {
+    return (<table>
+      <tr>
+        <td>Good</td>
+        <td>{good}</td>
+      </tr>
+      <tr>
+        <td>Neutral</td>
+        <td>{neutral}</td>
+      </tr>
+      <tr>
+        <td>Bad</td>
+        <td>{bad}</td>
+      </tr>
+      <tr>
+        <td>Total</td>
+        <td>{total}</td>
+      </tr>
+      <tr>
+        <td>Average</td>
+        <td>{average}</td>
+      </tr>
+      <tr>
+        <td>Good Feedback percentage</td>
+        <td>{good_proportion}</td>
+      </tr>
+    </table>)
+  }
+}
+
 const Statistic = ({good, neutral, bad}) => {
   const total = good + neutral + bad
-
   const division = (num, denom) => {
     if (denom == 0) {
       return null
@@ -15,7 +48,6 @@ const Statistic = ({good, neutral, bad}) => {
       return num/denom
     }
   }
-
   if (total>0){
     return (
     <>
@@ -26,6 +58,8 @@ const Statistic = ({good, neutral, bad}) => {
       <StatisticDisplay text={'Total feedback'} value={total}/>
       <StatisticDisplay text={'Average'} value={division(good-bad , total)}/>
       <StatisticDisplay text={'Good Feedback percentage'} value={division(good*100, total)}/>
+      <Header text={'Statistics as table'}/>
+      <StatisticTable good={good} neutral={neutral} bad={bad} total={total} average={division(good-bad , total)} good_proportion={division(good*100, total)}/>
     </>
   )
   }
