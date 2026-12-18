@@ -16,6 +16,7 @@ const DisplayAnecdote = (props) => {
 
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
 
+const getRandomInt = (max) => Math.floor(Math.random() * max)
 const App = () => {
   const anecdotes0 = [
     {
@@ -50,8 +51,6 @@ const App = () => {
 
   const [selected, setSelected] = useState(0)
   const [anecdotes, setAnecdotes] = useState(anecdotes0)
-  const [mostVoted, setMostVoted] = useState(0)
-  const getRandomInt = (max) => Math.floor(Math.random() * max)
 
   const handleSelectorClicks = () => {
     const ranNum = getRandomInt(anecdotes.length)
@@ -66,15 +65,15 @@ const App = () => {
         votes: anecdotes[selected].votes + 1  // override just votes
       }
     setAnecdotes(copy_anecdotes)
-    const mostVotedIndex = copy_anecdotes.reduce((bestIndex, current, currentIndex) => {
-      if (current.votes > anecdotes[bestIndex].votes){
-      return currentIndex} // if current has more votes than the best so far...
-      else {return bestIndex}// return currentIndex
-      // otherwise return bestIndex
-    }, 0)
-    setMostVoted(mostVotedIndex)
   }
 
+  
+  const mostVotedIndex = anecdotes.reduce((bestIndex, current, currentIndex) => {
+    if (current.votes > anecdotes[bestIndex].votes){
+    return currentIndex} // if current has more votes than the best so far...
+    else {return bestIndex}// return currentIndex
+    // otherwise return bestIndex
+  }, 0)
 
   return (
     <div>
@@ -82,7 +81,7 @@ const App = () => {
       <Button onClick={handleSelectorClicks} text='Display another anecdote'/>
       <Button onClick={handleAnecdotesVotesClicks} text='Vote +1' />
       <Header text='Most Voted Anecdote'/>
-      <DisplayAnecdote anecdotes={anecdotes} selected={mostVoted}/>
+      <DisplayAnecdote anecdotes={anecdotes} selected={mostVotedIndex}/>
     </div>
   )
 }
